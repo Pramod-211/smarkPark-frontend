@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, CarFront, Plus, RefreshCw } from 'lucide-react'
 import {
   getParkingAreaSlots,
   createParkingSlot,
-} from '../../services/slotService'
+} from '../../services/SlotService'
 
 const initialForm = {
   slotNumber: '',
@@ -17,7 +17,7 @@ function ManageParkingSlots() {
   const navigate = useNavigate()
 
   const [slots, setSlots] = useState([])
-  const [parkingArea, setParkingArea] = useState(null)
+  // const [parkingArea, setParkingArea] = useState(null)
   const [form, setForm] = useState(initialForm)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -40,9 +40,7 @@ function ManageParkingSlots() {
     }
   }
 
-  useEffect(() => {
-    loadSlots()
-  }, [id])
+
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -251,8 +249,8 @@ function ManageParkingSlots() {
                     </div>
 
                     <span className={`rounded-full px-3 py-1 text-xs font-semibold ${slot.status === 'AVAILABLE'
-                        ? 'bg-green-50 text-green-700'
-                        : 'bg-slate-100 text-slate-700'
+                      ? 'bg-green-50 text-green-700'
+                      : 'bg-slate-100 text-slate-700'
                       }`}>
                       {slot.status}
                     </span>

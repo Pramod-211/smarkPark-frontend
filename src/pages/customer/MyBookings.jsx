@@ -76,7 +76,24 @@ function MyBookings() {
   }
 
   useEffect(() => {
-    loadBookings()
+    async function fetchBookings() {
+      try {
+        setLoading(true)
+        setError('')
+
+        const data = await getMyBookings()
+        setBookings(Array.isArray(data) ? data : [])
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+          'Unable to load your bookings. Please try again.'
+        )
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchBookings()
   }, [])
 
   async function handleCancel(booking) {
