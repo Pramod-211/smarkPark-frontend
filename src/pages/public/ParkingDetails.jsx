@@ -14,7 +14,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { createBooking } from '../../services/bookingService'
 import { getParkingAreaById } from '../../services/parkingService'
-import { getAvailableSlots } from '../../services/slotService'
+import { getAvailableSlots } from '../../services/SlotService'
 
 function toLocalDateTimeValue(date) {
   const pad = (value) => String(value).padStart(2, '0')

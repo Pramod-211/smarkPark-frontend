@@ -1,7 +1,7 @@
 
-import Features from '../../components/home/Features'
-import Hero from '../../components/home/Hero'
-import HowItWorks from '../../components/home/HowItWorks'
+import Features from '../../components/homee/Features'
+import Hero from '../../components/homee/Hero'
+import HowItWorks from '../../components/homee/HowItWorks'
 
 function Home() {
   return (
